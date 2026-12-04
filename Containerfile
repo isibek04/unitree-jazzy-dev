@@ -71,6 +71,11 @@ ARG MUJOCO_VERSION
 # Ubuntu 24.04 marks the system Python as externally managed (PEP 668). This is a
 # single-purpose dev image, so pip installs straight into /usr/local like on 22.04.
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
+# ROS Jazzy's compiled Python packages (cv_bridge, ...) are built against Debian's
+# numpy 1.26, which pip can't uninstall anyway; opencv-python >= 4.12 needs numpy 2.
+# Kept as ENV so later pip installs in the box respect it too.
+RUN printf 'numpy<2\nopencv-python<4.12\n' > /etc/pip-constraints.txt
+ENV PIP_CONSTRAINT=/etc/pip-constraints.txt
 
 # The noble base image ships a "ubuntu" user with UID 1000, which collides with
 # the host user distrobox creates.

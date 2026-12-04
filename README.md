@@ -13,7 +13,7 @@ Multi-arch: `linux/amd64` and `linux/arm64`, so the same tag also runs on the ro
 (nothing in the image uses the GPU); for GPU work on a Jetson, start from NVIDIA's L4T images instead.
 `cyclonedds==0.10.2` (pinned by the Python SDK) has no Python 3.12 wheels, so on both arches it is built from source against CycloneDDS 0.10.2 in `/opt/cyclonedds`.
 
-Ubuntu 24.04's system Python is "externally managed" (PEP 668); the image sets `PIP_BREAK_SYSTEM_PACKAGES=1` so `pip3 install` works as it did on 22.04. The base image's `ubuntu` user (UID 1000) is removed so it doesn't clash with distrobox's host user.
+Ubuntu 24.04's system Python is "externally managed" (PEP 668); the image sets `PIP_BREAK_SYSTEM_PACKAGES=1` so `pip3 install` works as it did on 22.04. `PIP_CONSTRAINT=/etc/pip-constraints.txt` keeps `numpy<2` (and `opencv-python<4.12`, the last release that supports it), because ROS Jazzy's Python bindings are built against Debian's numpy 1.26. The base image's `ubuntu` user (UID 1000) is removed so it doesn't clash with distrobox's host user.
 
 ## What's inside
 
